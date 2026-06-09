@@ -31,7 +31,7 @@ local GameState             = setmetatable({}, { __index = BaseState})
 GameState.__index           = GameState
 GameState.name              = "GameState"
 
-function GameState:new(def)
+function GameState:new(def)    
     log(self.log_layer, ">", self.name .. ":new()")
     def = def or {} 
         def.world = nil
@@ -42,6 +42,7 @@ end
 function GameState:enter(enterData, log_layer)
     
     self.log_layer = log_layer
+    log(0, "", "")
     log(self.log_layer, ">", "Enter GameState")
     log(self.log_layer+ 1, "!", "World reference exists on GameState:", self.game ~= nil)
     

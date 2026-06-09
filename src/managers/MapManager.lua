@@ -30,16 +30,16 @@ end
 
 function MapManager:enter(world, log_layer)
     self.log_layer      = log_layer
-    log(self.log_layer, ">", "MapManager enters the world. Priority:", self.priority)
+    log(self.log_layer, ">", "MapManager enters the world. Priority:", self.priority, "@MapManager")
     
-    log(self.log_layer+1, "!", "Setting references to world:", world ~= nil, " and game: ", world.game ~=nil)
+    log(self.log_layer+1, "!", "Setting references to world:", world ~= nil, " and game: ", world.game ~=nil, "@MapManager")
     self.world          = world
     self.game           = world.game
     
-    log(self.log_layer+1, "!", "Do maps exist on game?", self.game.maps ~=nil)
+    log(self.log_layer+1, "!", "Do maps exist on game?", self.game.maps ~=nil, "@MapManager")
     self.maps           = self:processMaps(self.game.maps)
 
-    log(self.log_layer+1, "!", "setting currentMap to game.startMap:", self.game.startMap ~=nil)
+    log(self.log_layer+1, "!", "setting currentMap to game.startMap:", self.game.startMap ~=nil, "@MapManager")
     self.currentMap     = self.game.startMap 
 end
 
@@ -47,18 +47,18 @@ end
 function MapManager:processMaps(maps)    
     if not maps then 
 
-        log(self.log_layer +2, "!>", "MapManager:processMaps(maps) no maps table to process:", tostring(maps))
+        log(self.log_layer +2, "!>", "MapManager:processMaps(maps) no maps table to process:", tostring(maps), "@MapManager")
         return 
     end
 
     local processedMaps = {}    
-    log(self.log_layer +2, ">", "processMaps()")
+    log(self.log_layer +2, ">", "processMaps()", "@MapManager")
 
     for mapName, map in pairs(maps) do
         assert(type(map) == "table",
         "MapManager:processMaps — map '" .. mapName .. "' is not a table")
         
-        log(self.log_layer + 3, ":", mapName)
+        log(self.log_layer + 3, ":", mapName, "@MapManager")
 
         local processed = {
             name      = mapName or "WORLD",
@@ -93,12 +93,12 @@ function MapManager:processMaps(maps)
         if map.layers then
             local entities = {}
             
-            log(self.log_layer + 4  ,":", "processing layers")
+            log(self.log_layer + 4  ,":", "processing layers", "@MapManager")
             for _, layer in ipairs(map.layers) do                
 
                 if layer.data then    
 
-                    log(self.log_layer + 5, ":", "processing", layer.name)
+                    log(self.log_layer + 5, ":", "processing", layer.name, "@MapManager")
                     local curLayer = {}
                     
                     for index, gid in ipairs(layer.data) do
@@ -147,10 +147,10 @@ end
 
 function MapManager:processObjectLayer(layer, map, entities)
     if not layer.objects then return end 
-    log(self.log_layer + 4, ">", "processObjectLayer(layer, map, entities)")
+    log(self.log_layer + 4, ">", "processObjectLayer(layer, map, entities)", "@MapManager")
         
     local objectsTable
-    log(self.log_layer + 5, ":", "process object layer")
+    log(self.log_layer + 5, ":", "process object layer", "@MapManager")
     for _, obj in pairs(layer.objects) do
         
         local prefab = Prefabs[obj.type]
@@ -158,7 +158,7 @@ function MapManager:processObjectLayer(layer, map, entities)
             goto continue
         end
 
-        log(self.log_layer + 6, "-", "copy prefab:", obj.type)
+        log(self.log_layer + 6, "-", "copy prefab:", obj.type, "@MapManager")
         -- deep copy so instances don't share tables
         local def = table.deepCopy(prefab)
 
@@ -168,7 +168,7 @@ function MapManager:processObjectLayer(layer, map, entities)
         --size comes from tiled when it has the isResized flag
         if obj.properties.isResized then
 
-              log(self.log_layer +7, "-", "overwritting ".. obj.type .." Size")
+              log(self.log_layer +7, "-", "overwritting ".. obj.type .." Size", "@MapManager")
             def.components.Size = { w = math.floor(obj.width),
                 h = math.floor(obj.height)}
 
@@ -188,7 +188,7 @@ function MapManager:processObjectLayer(layer, map, entities)
                 local comp, field = key:match("^(%w+)%.(%w+)$")
                 if comp and field and def.components[comp] then
 
-                    log(self.log_layer + 7, "-", "overwritting ".. comp ..".".. field .." =" ,value)
+                    log(self.log_layer + 7, "-", "overwritting ".. comp ..".".. field .." =" ,value, "@MapManager")
                     def.components[comp][field] = value                    
                 end
             end
@@ -220,11 +220,11 @@ function MapManager:getMap(id)
 end
 
 function MapManager:changeMap(mapName)    
-    log(self.log_layer + 4, ">", "changeMap()", mapName, "MapManager")
+    log(self.log_layer + 4, ">", "changeMap()", mapName, "MapManager", "@MapManager")
     if not self.maps[mapName] then
         
-        log(self.log_layer + 1, "!", "MapManager: map not found:", mapName)
-        log(self.log_layer + 1, "!", "Available maps:", table.concat(self:getMapNames(), ", "))        
+        log(self.log_layer + 1, "!", "MapManager: map not found:", mapName, "@MapManager")
+        log(self.log_layer + 1, "!", "Available maps:", table.concat(self:getMapNames(), ", "), "@MapManager")
         return
     end
     self.currentMap = mapName

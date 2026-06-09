@@ -22,7 +22,7 @@ end
 
 function PhysicsSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "PhysicsSystem enters the world", self.priority)
+    log(self.log_layer, ">", "PhysicsSystem enters the world", self.priority, "@PhysicsSystem")
     self.world = world
 end
 

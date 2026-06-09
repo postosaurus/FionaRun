@@ -1,5 +1,6 @@
 -- main.lua
 require "src.core.Util"
+Log = require "src.core.Log"
 print("#######################################################")
 print("#######            FIONA RUN                    #######")
 print("#######################################################\n\n")
@@ -17,7 +18,6 @@ log(1, "<", "event dispatch")
 log(1, "o", "event received")
 log(1, "°", "for outputs and checks ..")
 print("Let's get into it\n\n")
-
 
 log(0, "!","Starting main.lua")
 -- loading libraries
@@ -43,6 +43,7 @@ local game = nil
 math.randomseed(os.time())
 
 function love.load()
+
     log(1, ">", "love.load()")
 
     log(2, "|", "setting Default filter for graphics and title")
@@ -73,7 +74,14 @@ function love.load()
 
     log(2, "|", "ChangeState to entry point")
     game.stateMachine:change(game.entryPoint)  -- <–– entry point to the game flow
+    log(0, ">", "We have a running game")
+    log(0, "", "")
 
+
+    -- Focus Log on one system––––––––––––––
+    Log.focus("MapManager")    
+    Log.levels.default = Log.VERBOSE
+    Log.focus("InputManger")
 
     love.keyboard.keysPressed = {}
     love.keyboard.keysReleased = {}

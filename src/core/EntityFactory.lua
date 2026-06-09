@@ -22,8 +22,10 @@ function EntityFactory:createEntitiesFromTable(entitiesTable, log_layer) -- come
         -- log(1 + self.log_layer ,"|" ,"creating Components for", entName)
         for name, component in pairs(entity.components) do      
             
-            if type(entName) ~= "number" then log(self.log_layer +2, "-", "adding "..name.."Component") end --, tprint(component)) end
-            log(self.log_layer+2, "|", name, component)
+            if type(entName) ~= "number" then log(self.log_layer +2, "-", "adding "..name.."Component") end
+            -- This is for depper debug to see component data in the log
+            -- tprint(component) to see table content in log
+            -- if type(entName) ~= "number" then log(self.log_layer+3, "|", name, component) end 
             
             local instance = Registry.components[name]:new(component)
             ent:add(name, instance)

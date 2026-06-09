@@ -30,7 +30,7 @@ end
 
 function  AnimationSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "AnimationSystem enters the world", self.priority)
+    log(self.log_layer, ">", "AnimationSystem enters the world", self.priority, "@AnimationSystem")
     self.world = world
     self.game = world.game
 end

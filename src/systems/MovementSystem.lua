@@ -14,7 +14,7 @@ end
 
 function MovementSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "MovementSystem enters the world", self.priority)
+    log(self.log_layer, ">", "MovementSystem enters the world", self.priority, "@MovementSystem")
     self.world = world
 
     self.handlers.rightKeyPressed = function(entity)
@@ -62,7 +62,7 @@ function MovementSystem:exit()
     KnifeEvent.off("leftKeyPressed",   self.handlers.leftKeyPressed)
     KnifeEvent.off("leftKeyReleased",  self.handlers.leftKeyReleased)
     KnifeEvent.off("jumpKeyPressed",   self.handlers.jumpKeyPressed)
-    log(0, "|", "MovementSystem:exit listeners removed")
+    log(0, "|", "MovementSystem:exit listeners removed", "@MovementSystem")
 end
 
 function MovementSystem:update(dt)

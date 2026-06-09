@@ -17,7 +17,7 @@ end
 
 function HUDRenderSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "HUDRenderSystem enters the world", self.priority)
+    log(self.log_layer, ">", "HUDRenderSystem enters the world", self.priority, "@HUDRenderSystem")
     self.world      = world
     self.game       = world.game
     local hudMan     = world:getManager(HUDManager.name)

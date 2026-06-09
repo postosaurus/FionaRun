@@ -56,16 +56,6 @@ end
 -- log(depth, symbol, label, ...)
 -- depth  = number of indents (0 = top level)
 -- symbol = ">" enter, "|" info, "<" dispatch, "o" receive, "!" warning, ":" call a funtion
-function log(depth, symbol, label, ...)
-    local indent = string.rep("  ", depth)
-    local args   = {...}
-    local parts  = {}
-    for _, v in ipairs(args) do
-        table.insert(parts, tostring(v))
-    end
-    local suffix = #parts > 0 and ("  " .. table.concat(parts, "  ")) or ""
-    print(indent .. symbol .. " " .. tostring(label) .. suffix)
-end
 
 function math.clamp(value, min, max)
     if value < min then

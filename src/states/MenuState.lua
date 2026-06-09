@@ -12,7 +12,8 @@ function MenuState:new(def)
 end
 
 function MenuState:enter(d)
-    log(self.log_layer, ">", "Enter MenuState")
+    log(0, "", "")
+    log(self.log_layer, ">", "Enter MenuState", "@MenuState")
 end
 
 function MenuState:update(dt)

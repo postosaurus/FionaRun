@@ -20,7 +20,7 @@ end
 
 function DebugRenderSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "DebugRenderSystem enters the world ", self.priority)
+    log(self.log_layer, ">", "DebugRenderSystem enters the world ", self.priority, "@DebugRenderSystem")
     self.world = world
     self.debMan = world:getManager("DebugManager")
 end

@@ -14,8 +14,8 @@ end
 
 function GravitySystem:enter(world, log_layer)
     self.log_layer = log_layer 
-    log(self.log_layer, ">", "GravitySystem enters the world ", self.priority)
-    log(self.log_layer +1, "|", "Gravity:", self.Gravity)
+    log(self.log_layer, ">", "GravitySystem enters the world ", self.priority, "@GravitySystem")
+    log(self.log_layer +1, "|", "Gravity:", self.Gravity, "@GravitySystem")
     self.world = world
 
 end

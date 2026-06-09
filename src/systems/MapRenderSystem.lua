@@ -16,7 +16,7 @@ end
 
 function MapRenderSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "MapRenderSystem enters the world ", self.priority)
+    log(self.log_layer, ">", "MapRenderSystem enters the world ", self.priority, "@MapRenderSystem")
     self.world = world    
 end
 

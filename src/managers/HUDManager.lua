@@ -33,7 +33,7 @@ end
 function HUDManager:enter(world, log_layer)
     self.log_layer = log_layer
     
-    log(self.log_layer, ">", "HUDManager enters the world. Priority:", self.priority)
+    log(self.log_layer, ">", "HUDManager enters the world. Priority:", self.priority, "@HUDManager")
     self.world = world
     self.game = world.game 
 
@@ -58,7 +58,7 @@ function HUDManager:enter(world, log_layer)
 end
 
 function HUDManager:exit()
-    log(1, "x", "HUDManager:exit")
+    log(1, "x", "HUDManager:exit", "@HUDManager")
     KnifeEvent.off("openMenu", self.handlers.openMenu)
     KnifeEvent.off("closeMenu", self.handlers.closeMenu)
     KnifeEvent.off("openInventory", self.handlers.openInventory)
@@ -103,11 +103,11 @@ end
 function HUDManager:setListeners()
     
     -- – Setting up Event Listenter or Manager.log_layer
-    log(1 + self.log_layer, ">", "setinng Listeners")
+    log(1 + self.log_layer, ">", "setinng Listeners", "@HUDManager")
 
 
     self.handlers.openMenu = function()
-        log(0, "o", "openMenu", "HUDManager")
+        log(0, "o", "openMenu", "HUDManager", "@HUDManager")
         
 
         self:get("menu"):show()       
@@ -116,7 +116,7 @@ function HUDManager:setListeners()
     KnifeEvent.on("openMenu", self.handlers.openMenu)
 
     self.handlers.closeMenu = function()
-        log(0, "o", "closeMenu", "HUDManager")
+        log(0, "o", "closeMenu", "HUDManager", "@HUDManager")
 
         self:get("menu"):hide()       
         self:get("transparent"):hide()        
@@ -125,7 +125,7 @@ function HUDManager:setListeners()
 
 
     self.handlers.openInventory = function()
-        log(0, "o", "openInventar", "HUDManager")
+        log(0, "o", "openInventar", "HUDManager", "@HUDManager")
         
         self:get("inventory"):show()     
         self:get("footer"):show()   
@@ -133,7 +133,7 @@ function HUDManager:setListeners()
     KnifeEvent.on("openInventory", self.handlers.openInventory)
 
     self.handlers.closeInventory = function()
-        log(0, "o", "closeInventory", "HUDManager")   
+        log(0, "o", "closeInventory", "HUDManager", "@HUDManager")
         
         self:get("inventory"):hide()        
         self:get("footer"):hide()
@@ -142,7 +142,7 @@ function HUDManager:setListeners()
 
 
     self.handlers.showDialog = function(data)
-        log(0, "o", "showDialog", "HUDManager")   
+        log(2, "^", "showDialog", "HUDManager", "@HUDManager")
             
         local text = data.text
         local pos = data.pos    
@@ -156,7 +156,7 @@ function HUDManager:setListeners()
     KnifeEvent.on("showDialog", self.handlers.showDialog)
 
     self.handlers.closeDialog = function()
-        log(0, "o", "closeDialog", "HUDManager")   
+        log(1, "^", "closeDialog", "HUDManager", "@HUDManager")
         
         self:get("dialog"):hide()    
         local player = self.world.entMan:getById("player")
@@ -165,7 +165,7 @@ function HUDManager:setListeners()
     KnifeEvent.on("closeDialog", self.handlers.closeDialog)
 
     self.handlers.dialogAction = function(data)        
-        log(0, "o", "dialogAction", "HUDManager")   
+        log(1, ">", "dialogAction", "HUDManager", "@HUDManager")
 
         self.displays.dialog:next()
     end
@@ -187,7 +187,7 @@ function HUDManager:setListeners()
                 sc.active = false
                 KnifeEvent.dispatch("screenTransitDone")
             end)
-        log(0, "o", "screenTransition", "HUDManager")   
+        log(0, "o", "screenTransition", "HUDManager", "@HUDManager")
     end
     KnifeEvent.on("screenTransition", self.handlers.screenTransition)
 
@@ -196,7 +196,7 @@ function HUDManager:setListeners()
         local sc        = self:get("transition")
         sc.visible      = false
         sc.active       = false
-        log(0, "o", "screenTransitDone", "HUDManager")   
+        log(0, "o", "screenTransitDone", "HUDManager", "@HUDManager")
     end
     KnifeEvent.on("screenTransitDone", self.handlers.screenTransitDone)
 
@@ -223,13 +223,13 @@ function HUDManager:setListeners()
             end
             
         end
-        log(0, "o", "showInteraction", "HUDManager")
+        log(1, "^", "showInteraction Event HUDManager", "@HUDManager")
     end
     KnifeEvent.on("showInteraction", self.handlers.showInteraction)
 
     self.handlers.clearInteraction = function()              
         self:get("interact"):hide()        
-        log(0, "o", "clearInteraction", "HUDManager")
+        log(1, "^", "clearInteraction Event", "HUDManager", "@HUDManager")
     end
     KnifeEvent.on("clearInteraction", self.handlers.clearInteraction)
 end

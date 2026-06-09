@@ -17,18 +17,18 @@ end
 function EntityManager:enter(world, log_layer)
     self.log_layer = log_layer
     
-    log(self.log_layer, ">", "EntityManager enters the world, Priority:", self.priority)
+    log(self.log_layer, ">", "EntityManager enters the world, Priority:", self.priority, "@EntityManager")
     self.world          = world
     self.game           = world.game
 
-    log(self.log_layer+1, "|", "Linking up with MapManager")
+    log(self.log_layer+1, "|", "Linking up with MapManager", "@EntityManager")
     local mapMan    = world:getManager("MapManager")
 
     self:createEntities(mapMan:getCurrentEntitiesDef())    
 end
 
 function EntityManager:add(entity)    
-    log(self.log_layer+1, "->", "EntityManager:addEntity()", entity.id)
+    log(self.log_layer+1, "->", "EntityManager:addEntity()", entity.id, "@EntityManager")
     self.entities[entity.id] = entity    
 end
 
@@ -41,10 +41,10 @@ function EntityManager:clear()
 end
 
 function EntityManager:createEntities(entTable)
-    log(self.log_layer+2, ">", "createEntities()", "calling EntityFactory")
+    log(self.log_layer+2, ">", "createEntities()", "calling EntityFactory", "@EntityManager")
     
     self.entities = Factorty:createEntitiesFromTable(entTable, self.log_layer+3)
-    log(self.log_layer+2,"|","EntityFactory done\n")
+    log(self.log_layer+2,"|","EntityFactory done\n", "@EntityManager")
 end
 
 function EntityManager:getByComponent(name)

@@ -13,7 +13,7 @@ end
 
 function CollisionSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "CollisionSystem enters the world", self.priority)
+    log(self.log_layer, ">", "CollisionSystem enters the world", self.priority, "@CollisionSystem")
     self.world        = world
     self.lastOverlaps = {}
     -- entities already registered in bumpWorld by World:enter
@@ -62,8 +62,8 @@ function CollisionSystem:update(dt)
 
                 if not self.lastOverlaps[key] then
                     if trigger and trigger.onEnter then
-                        log(1, "o", "onEnter trigger", trigger.type,
-                            tostring(trigger.data))
+                        log(0, "o", "onEnter trigger:", trigger.type,
+                           "data".. tostring(trigger.data), "@CollisionSystem")
                         self.world:pushAction({
                             type = trigger.type,
                             data = trigger
@@ -71,7 +71,7 @@ function CollisionSystem:update(dt)
                     end
 
                     if action and action.type then
-                        log(1, "o", "onEnter interaction", action.type)
+                        log(0, "o", "onEnter interaction:", action.type, "@CollisionSystem")
                         self.world.activeActions[other.id] = {
                             type    = action.type,
                             data    = action,
@@ -93,12 +93,12 @@ function CollisionSystem:update(dt)
             local action  = overlap.action
 
             if trigger and trigger.onExit then
-                log(1, "o", "onExit trigger", trigger.type, tostring(trigger.data))
+                log(0, "o", "onExit trigger:", trigger.type, tostring(trigger.data), "@CollisionSystem")
                 self.world:pushAction({ type = trigger.type, data = trigger })
             end
 
             if action and action.type then
-                log(1, "o", "onExit interaction", action.type)
+                log(0, "o", "onExit interaction:", action.type, "@CollisionSystem")
                 self.world.activeActions[overlap.other.id] = nil
                 KnifeEvent.dispatch("clearInteraction", overlap.other)
             end

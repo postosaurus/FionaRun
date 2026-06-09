@@ -58,11 +58,12 @@ function World:enter(game, log_layer)
         self:addEntity(e)
     end
 
-    log(self.log_layer+1, ":", "let the systems enter")
+    log(self.log_layer, ":", "let the systems enter")
     for _, system in pairs(self.systems) do
         if system.enter then system:enter(self, self.log_layer+1) end
     end
-    log(self.log_layer, "|", "World is ready! All systems running ready for the first update() call")
+    log(self.log_layer, "|", "All systems are ready")
+    log(self.log_layer, "|", "World is ready for the first update() call")
 end
 
 function World:changeMap(map, x, y)
@@ -157,7 +158,7 @@ end
 -- ––––––––––––––––––––––––––––––––––––
 -- ACTIONS
 function World:pushAction(action)
-    log(self.log_layer+1, "^", "pushAction", action.type)
+    log(1, "^", "pushAction(".. tostring(action.type) .. ") to world's action list")
     table.insert(self.actionList, action)
 end
 

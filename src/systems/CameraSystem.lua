@@ -15,7 +15,7 @@ end
 
 function CameraSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "CameraState enters the world", self.priority)
+    log(self.log_layer, ">", "CameraState enters the world", self.priority, "@CameraSystem")
     self.world = world
     self.game = world.game
     

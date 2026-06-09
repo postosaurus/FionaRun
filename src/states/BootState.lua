@@ -8,7 +8,7 @@ BootState.__index   = BootState
 BootState.name      = "BootState"
 
 function BootState:enter()
-    log(self.log_layer, ">", "Enter BootState")
+    log(self.log_layer, ">", "Enter BootState (Game Loaded sucessfully)", "@BootState")
 end
 
 function BootState:new()

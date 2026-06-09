@@ -8,7 +8,6 @@ DebugHUDRenderSystem.priority   = 1500
 DebugHUDRenderSystem.HUD        = true    -- routed through World:renderHUD
 DebugHUDRenderSystem.pausable   = false
 
-local level         = 3
 local INFOBOX       = {    
     visible = true, alpha = .9,
     x = 900-200-10, y =50,
@@ -22,9 +21,10 @@ end
 
 function DebugHUDRenderSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "DebugHUDRenderSystem enters the world", self.priority)
+    log(self.log_layer, ">", "DebugHUDRenderSystem enters the world", self.priority, "@DebugHUDRenderSystem")
     self.world              =    world
     self.game               =    world.game
+
     self.debMan             =    world:getManager("DebugManager")
     self.displays           =    {
         infoBox             = Panel:new(INFOBOX)
@@ -44,9 +44,25 @@ function DebugHUDRenderSystem:renderHUD(game)
 
     if self.debMan:isOn() then
         for _, display in pairs(self.displays) do
-            
+
             display:render(self.game)
         end
+
+        local x = self.displays.infoBox.x
+        local y = self.displays.infoBox.y
+        local focus = self.debMan:getCurrentFocusName()
+        local level = self.debMan:getCurrentLevelName()
+        love.graphics.setFont(self.game.fonts["small"])
+        love.graphics.setColor(1, 1, 1, 0.8)
+        love.graphics.print(
+            "LOG  focus: \n" .. focus
+            .."\n  level: " .. level
+            .."\n[F] next  [G] prev"
+            .."\n[+/-] level"
+            .."\n[0] reset",
+            x, y
+        )
+        love.graphics.setColor(1, 1, 1, 1)
     end
 end
 

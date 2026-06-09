@@ -15,7 +15,7 @@ end
 
 function InputSystem:enter(world, log_layer)
     self.log_layer          = log_layer
-    log(self.log_layer, ">", "InputSystem enters the world", self.priority)
+    log(self.log_layer, ">", "InputSystem enters the world", self.priority, "@InputSystem")
 
     self.world              = world
     self.game               = world.game
@@ -49,8 +49,7 @@ function InputSystem:update(dt)
                 end
                 -- –– acrionKey in menu/dialog
                 if love.keyboard.wasPressed("e") then                    
-                    KnifeEvent.dispatch("dialogAction", entity)
-                    print("\n<––", "",  "dialogAction", "InputSystem")
+                    KnifeEvent.dispatch("dialogAction", entity)                                        
                 end
                 -- –– move inside a menu
                 if love.keyboard.wasPressed("w") or love.keyboard.wasPressed("up") then
@@ -119,13 +118,14 @@ function InputSystem:update(dt)
                 for actionId, action in pairs(self.world.activeActions) do
                     
                     if action.ownerId == entity.id then  -- matches what CollisionSystem stores                        
-                        print("^– InputSystem interact:", action.type)
+                        -- print("^– InputSystem interact:", action.type)
+                        log(2, "^", "interaction key was pressed", "@InputSystem")
                         self.world:pushAction({ type = action.type, data = action.data, ownerId = entity.id})
                         break
                     end
                 end
 
-                log(self.log_layer, "<", "interactKeyPressed")
+                log(self.log_layer, "<", "interactKeyPressed", "@InputSystem")
                 KnifeEvent.dispatch("interactKeyPressed", entity)
             end
 
@@ -154,27 +154,57 @@ function InputSystem:update(dt)
 
             -- ––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
             -- DEBUG
+            local debug = self.world:getManager("DebugManager"):isOn()
 
             -- –– DEBUG
-            if love.keyboard.wasPressed("q") then
+            if love.keyboard.wasPressed("q") then     
                 
-                if self.world:getManager("DebugManager"):isOn() then   -- switch off
- 
-                    KnifeEvent.dispatch("debugOff")
-                    log(self.log_layer, "<", "debugOff event", "", "Debug is", debug)
-                else        -- swicth on
-                    
-                    KnifeEvent.dispatch("debugOn", {player = player, world = self.world})
-                    log(self.log_layer, "<", "debugOn event", "", "Debug is", debug)
-                end        
-            end
-
-            if love.keyboard.wasPressed("t") then
-               if self.world:getManager("DebugManager"):isOn() then
-                    
-                    KnifeEvent.dispatch("debugToggleBubbles")
-                    log(self.log_layer, "<", "debug: debugToggleBubbles")
+                log(0, "°", "q Pressed", "@InputSystem")
+                
+                if not debug then
+                    KnifeEvent.dispatch("debugOn", {player = player, world = self.world})                
+                else                    
+                    if love.keyboard.wasPressed("q") then
+                        KnifeEvent.dispatch("debugOff")                        
+                    end       
                 end
+            end
+            if debug then
+                if love.keyboard.wasPressed("t") then   
+                    log(0, "°", "t Pressed", "@InputManager") 
+                    log(1, "<", "debugToggleBubbles event", "@InputSystem")
+                    KnifeEvent.dispatch("debugToggleBubbles")
+                end          
+                if love.keyboard.wasPressed("f") then
+                    log(0, "°", "f Pressed", "@InputManager") 
+                    log(1, "<", "debugFocusNext event", "@InputSystem")
+                    KnifeEvent.dispatch("debugFocusNext")
+                end
+
+                if love.keyboard.wasPressed("g") then
+                    log(0, "°", "g Pressed", "@InputManager") 
+                    log(1, "<", "debugFocusPrev event", "@InputSystem")
+                    KnifeEvent.dispatch("debugFocusPrev")
+                end
+
+                if love.keyboard.wasPressed("+") then
+                    log(0, "°", "+ Pressed", "@InputManager") 
+                    log(1, "<", "debugLevelUp event", "@InputSystem")
+                    KnifeEvent.dispatch("debugLevelUp")
+                end
+
+                if love.keyboard.wasPressed("-") then
+                    log(0, "°", "- Pressed", "@InputManager") 
+                    log(1, "<", "debugLevelDown event", "@InputSystem")
+                    KnifeEvent.dispatch("debugLevelDown")
+                end
+
+                if love.keyboard.wasPressed("0") then
+                    log(0, "°", "0 Pressed", "@InputManager") 
+                    log(1, "<", "debugLogReset event", "@InputSystem")
+                    KnifeEvent.dispatch("debugLogReset")
+                end
+            
             end
 
             if love.keyboard.wasPressed("z") then

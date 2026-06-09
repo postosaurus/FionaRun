@@ -16,7 +16,7 @@ end
 
 function RenderSystem:enter(world, log_layer)
     self.log_layer = log_layer
-    log(self.log_layer, ">", "RenderSystem enters the world", self.priority)
+    log(self.log_layer, ">", "RenderSystem enters the world", self.priority, "@RenderSystem")
     self.world = world
     self.game = world.game
 end
